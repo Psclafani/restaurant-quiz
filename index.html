@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hundred Acre Wood Restaurant Personality Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --honey: #E8A020;
+    --deep-forest: #2C4A2E;
+    --bark: #6B4226;
+    --cream: #FDF6E3;
+    --soft-green: #4A7C59;
+    --light-honey: #FFF3D0;
+    --shadow: rgba(44,74,46,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    background-image: 
+      radial-gradient(ellipse at 20% 10%, rgba(232,160,32,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(74,124,89,0.12) 0%, transparent 50%);
+    font-family: 'Lato', sans-serif;
+    color: #2a2a2a;
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--deep-forest) 0%, #3d6b40 50%, var(--soft-green) 100%);
+    padding: 60px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232,160,32,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '🌿';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.05;
+    bottom: -30px;
+    right: -20px;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--honey);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    color: var(--honey);
+    font-style: italic;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--honey);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+
+  /* Name field */
+  .name-section {
+    max-width: 680px;
+    margin: -30px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .name-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 40px var(--shadow), 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .name-card label {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--deep-forest);
+    white-space: nowrap;
+  }
+
+  .name-card input {
+    flex: 1;
+    min-width: 200px;
+    border: 2px solid #e8e0d0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    color: #2a2a2a;
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .name-card input:focus {
+    border-color: var(--honey);
+  }
+
+  /* Progress */
+  .progress-wrap {
+    max-width: 680px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+  }
+
+  .progress-bar-bg {
+    background: #e8e0d0;
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--honey), #f0b940);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--soft-green);
+    margin-bottom: 8px;
+  }
+
+  /* Questions */
+  .quiz-container {
+    max-width: 680px;
+    margin: 32px auto 60px;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .question-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: box-shadow 0.2s;
+    border-left: 5px solid transparent;
+    animation: slideUp 0.4s ease both;
+  }
+
+  .question-card.answered {
+    border-left-color: var(--honey);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--honey);
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--deep-forest);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid #ede8dc;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--cream);
+  }
+
+  .option-label:hover {
+    border-color: var(--honey);
+    background: var(--light-honey);
+  }
+
+  .option-label input[type="radio"] {
+    display: none;
+  }
+
+  .option-label input[type="radio"]:checked + .option-dot {
+    background: var(--honey);
+    border-color: var(--honey);
+  }
+
+  .option-label input[type="radio"]:checked + .option-dot::after {
+    opacity: 1;
+  }
+
+  .option-label:has(input:checked) {
+    border-color: var(--honey);
+    background: var(--light-honey);
+  }
+
+  .option-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .option-dot::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .option-letter {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--bark);
+    flex-shrink: 0;
+    margin-top: 1px;
+    min-width: 18px;
+  }
+
+  .option-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3a3a3a;
+  }
+
+  /* Submit */
+  .submit-wrap {
+    max-width: 680px;
+    margin: 0 auto 80px;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, var(--deep-forest), var(--soft-green));
+    color: #fff;
+    border: none;
+    padding: 18px 48px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(44,74,46,0.3);
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(44,74,46,0.35);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .submit-note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #999;
+  }
+
+  /* Results */
+  #results {
+    display: none;
+    max-width: 680px;
+    margin: 40px auto 80px;
+    padding: 0 24px;
+  }
+
+  .result-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 50px var(--shadow);
+    animation: slideUp 0.5s ease both;
+  }
+
+  .result-header {
+    background: linear-gradient(135deg, var(--deep-forest), var(--soft-green));
+    padding: 40px 36px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .result-emoji {
+    font-size: 72px;
+    margin-bottom: 16px;
+    display: block;
+    animation: bounceIn 0.6s ease both 0.2s;
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .result-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 6px;
+  }
+
+  .result-header .result-name {
+    color: var(--honey);
+    font-style: italic;
+  }
+
+  .result-header p {
+    font-size: 14px;
+    opacity: 0.8;
+    font-weight: 300;
+  }
+
+  .result-body {
+    padding: 32px 36px;
+  }
+
+  .result-desc {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--deep-forest);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    font-style: italic;
+    border-left: 4px solid var(--honey);
+    padding-left: 16px;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .result-grid-item {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .result-grid-item h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--honey);
+    margin-bottom: 8px;
+  }
+
+  .result-grid-item p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .result-role {
+    background: linear-gradient(135deg, var(--light-honey), #fff8e6);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(232,160,32,0.3);
+  }
+
+  .result-role h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bark);
+    margin-bottom: 6px;
+  }
+
+  .result-role p {
+    font-size: 15px;
+    color: var(--deep-forest);
+    font-weight: 600;
+  }
+
+  /* Breakdown chart */
+  .breakdown {
+    margin-bottom: 28px;
+  }
+
+  .breakdown h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--deep-forest);
+    margin-bottom: 14px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .bar-char {
+    width: 110px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bark);
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 10px;
+    background: #ede8dc;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--honey), #f0b940);
+    transition: width 0.8s ease;
+  }
+
+  .bar-count {
+    width: 28px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #888;
+    text-align: right;
+  }
+
+  .retry-btn {
+    width: 100%;
+    background: transparent;
+    border: 2px solid var(--deep-forest);
+    color: var(--deep-forest);
+    padding: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .retry-btn:hover {
+    background: var(--deep-forest);
+    color: #fff;
+  }
+
+  @media (max-width: 500px) {
+    .result-grid { grid-template-columns: 1fr; }
+    .question-card { padding: 22px 20px; }
+    .result-body { padding: 24px 20px; }
+    .result-header { padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Unsliced Restaurant Systems</div>
+  <h1>The Hundred Acre Wood<br><em>Restaurant Personality Quiz</em></h1>
+  <p>Discover which beloved character best describes how you show up on the floor, in the kitchen, and with your team.</p>
+  <div class="hero-divider"></div>
+</div>
+
+<div class="name-section">
+  <div class="name-card">
+    <label for="empName">Your Name:</label>
+    <input type="text" id="empName" placeholder="Enter your name..." />
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label" id="progressLabel">0 of 20 answered</div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+</div>
+
+<div class="quiz-container" id="quizContainer"></div>
+
+<div class="submit-wrap">
+  <button class="submit-btn" id="submitBtn" onclick="submitQuiz()" disabled>Discover My Character</button>
+  <div class="submit-note">Answer all 20 questions to unlock your result</div>
+</div>
+
+<div id="results"></div>
+
+<script>
+const questions = [
+  {
+    q: "It's a slammed Saturday night and the kitchen is backed up. What's your first instinct?",
+    opts: [
+      "Jump in wherever needed and rally the team with high energy",
+      "Immediately assess the situation, identify the bottleneck, and start delegating precisely",
+      "Remind everyone of the protocol and suggest a post-shift debrief",
+      "Check in with your teammates to make sure everyone is okay",
+      "Quietly note that you saw this coming and keep your head down",
+      "Stay calm, trust the team, and handle whatever comes your way"
+    ]
+  },
+  {
+    q: "A new menu is being rolled out. What's your role in the process?",
+    opts: [
+      "You're hyping the team up and can't wait to talk to guests about it",
+      "You've already reviewed every ingredient, cost, and prep step twice",
+      "You offered your expertise on what has worked at similar restaurants",
+      "You helped train the newer staff on the changes",
+      "You raised concerns about the timeline being unrealistic",
+      "You're flexible — whatever the menu is, you'll figure it out"
+    ]
+  },
+  {
+    q: "How do your coworkers most often describe you?",
+    opts: [
+      "\"Always pumped up, keeps the energy alive\"",
+      "\"Super organized, nothing slips through the cracks\"",
+      "\"The one with all the answers\"",
+      "\"The kindest person on the team\"",
+      "\"Reliable — always there, even if a little glum\"",
+      "\"Laid back, easy to work with\""
+    ]
+  },
+  {
+    q: "A coworker makes a major mistake during service. How do you respond?",
+    opts: [
+      "Immediately step in with enthusiasm to help fix it and move on fast",
+      "Address it efficiently and make a note to correct the process going forward",
+      "Offer a thoughtful explanation of why it happened and how to avoid it",
+      "Quietly support your coworker so they don't feel embarrassed",
+      "You'd already flagged this as a possible risk last week",
+      "Help out without making a big deal of it"
+    ]
+  },
+  {
+    q: "What does your station or workspace look like mid-shift?",
+    opts: [
+      "Organized enough — you work fast and clean as you go (mostly)",
+      "Immaculate. Everything has a place and it stays there",
+      "Functional — you know where everything is, even if it looks like controlled chaos",
+      "However it needs to be to support whoever you're working with",
+      "Consistent — same setup every single time, no exceptions",
+      "It depends on the day, but you make it work"
+    ]
+  },
+  {
+    q: "Your manager asks for a volunteer to train a new hire. You:",
+    opts: [
+      "Jump at the chance — you love showing people the ropes with enthusiasm",
+      "Agree, and immediately start building a structured training checklist",
+      "Offer to handle it since you have the most experience to share",
+      "Volunteer without hesitation — helping others is your thing",
+      "Agree, but warn that it might slow down your section",
+      "Sure, why not — you're happy to help"
+    ]
+  },
+  {
+    q: "It's a slow Tuesday. How do you spend the downtime?",
+    opts: [
+      "Chatting up guests, keeping the vibe alive, doing tableside check-ins",
+      "Deep cleaning, organizing, and prepping for the rest of the week",
+      "Reviewing the reservation notes or researching ways to improve operations",
+      "Checking in with teammates, seeing if anyone needs help with side work",
+      "Getting your own work done quietly and efficiently",
+      "Whatever needs doing — you're flexible and easy to redirect"
+    ]
+  },
+  {
+    q: "How do you handle a difficult or rude guest?",
+    opts: [
+      "Kill them with kindness and energy — you flip the vibe fast",
+      "Address the issue directly and systematically to resolve it efficiently",
+      "Calmly analyze the situation and offer a well-reasoned solution",
+      "Apologize sincerely and do everything you can to make them feel better",
+      "Handle it, but privately feel like this was always going to happen",
+      "Stay calm, be patient, and go with the flow until it resolves"
+    ]
+  },
+  {
+    q: "What motivates you most at work?",
+    opts: [
+      "The buzz of a full house and the energy of a great shift",
+      "A perfectly executed service where everything went exactly as planned",
+      "Knowing your experience and insight made a real difference",
+      "Feeling like you helped your team have a good night",
+      "Just doing your job well and being dependable",
+      "Having an enjoyable shift where things just click"
+    ]
+  },
+  {
+    q: "Your manager introduces a new system that changes your workflow. Your reaction?",
+    opts: [
+      "You're excited — new things are fun!",
+      "You ask a lot of detailed questions before you're comfortable adopting it",
+      "You offer perspective on what worked before and suggest possible improvements",
+      "You go along with it and help others adjust too",
+      "You're skeptical — it'll probably create more problems than it solves",
+      "You adapt without much fuss"
+    ]
+  },
+  {
+    q: "Which of these best describes your communication style?",
+    opts: [
+      "Loud, enthusiastic, and expressive",
+      "Clear, precise, and direct",
+      "Thoughtful, detailed, and informed",
+      "Warm, encouraging, and empathetic",
+      "Honest, matter-of-fact, sometimes blunt",
+      "Easygoing and agreeable"
+    ]
+  },
+  {
+    q: "When a shift goes really well, what do you do?",
+    opts: [
+      "Celebrate loudly with the team — \"That's what we're talking about!\"",
+      "Review what went right so you can replicate it exactly next time",
+      "Take mental notes on what made it successful",
+      "Tell every teammate how great they did",
+      "Feel relieved it went well — you were expecting something to go wrong",
+      "Feel content and satisfied, ready to do it again"
+    ]
+  },
+  {
+    q: "How do you feel about pre-shift meetings?",
+    opts: [
+      "Love them — great energy boost before the rush",
+      "Essential. You often have agenda items prepared",
+      "Useful when they're substantive and information-rich",
+      "Good for team cohesion — you like hearing how everyone is doing",
+      "Fine, as long as they don't run long and cut into your prep time",
+      "They're fine — whatever helps the shift go smoothly"
+    ]
+  },
+  {
+    q: "What's your biggest professional pet peeve?",
+    opts: [
+      "Slow, low-energy shifts where nothing is happening",
+      "Disorganization or people who don't follow the system",
+      "Being ignored when you offer advice or insights",
+      "Teammates who don't support each other",
+      "Unrealistic expectations from management",
+      "Drama or unnecessary conflict"
+    ]
+  },
+  {
+    q: "A last-minute large party walks in without a reservation. You:",
+    opts: [
+      "Light up — this is what you live for. Let's go!",
+      "Quickly calculate capacity, adjust table configurations, and communicate to the kitchen",
+      "Advise the host on the best way to accommodate them given current covers",
+      "Jump in to help set tables and make sure the team isn't overwhelmed",
+      "Internally (or externally) note that this always happens on your shift",
+      "Help out however you're needed — it'll work out"
+    ]
+  },
+  {
+    q: "How do you prefer to receive feedback from management?",
+    opts: [
+      "Keep it positive and energetic — you respond well to encouragement",
+      "Be specific and give you a clear plan to improve",
+      "Engage in a real dialogue and treat you like a peer",
+      "Be kind and considerate — you take criticism to heart",
+      "Just be honest — you appreciate straight talk",
+      "However they want to give it — you're not too picky"
+    ]
+  },
+  {
+    q: "Which role would you most naturally gravitate toward in a restaurant?",
+    opts: [
+      "Lead server or FOH team lead — you love working the floor with energy",
+      "Kitchen manager, head chef, or opening/closing manager",
+      "Training coordinator, senior manager, or operations consultant",
+      "Expo, support staff, or assistant manager — you thrive behind the scenes",
+      "Inventory, receiving, or any role with consistent routines",
+      "Any role — you adapt and fill gaps wherever you're needed"
+    ]
+  },
+  {
+    q: "What do you think makes a great restaurant team?",
+    opts: [
+      "Passion and energy — if the team believes in it, guests feel it",
+      "Systems and structure — when everyone knows their role and executes perfectly",
+      "Experience and knowledge — great teams learn from those who've been there",
+      "Trust and camaraderie — when people genuinely care about each other",
+      "Realistic expectations and honest communication",
+      "Balance and flexibility — being able to handle whatever comes your way"
+    ]
+  },
+  {
+    q: "How do you typically handle stress during a rush?",
+    opts: [
+      "Lean into it — the rush gives you energy",
+      "Execute your systems — when the plan is solid, stress is manageable",
+      "Stay analytical and detached — panic helps no one",
+      "Check in on your teammates first, then focus on your station",
+      "Push through it — you didn't expect it to go smoothly anyway",
+      "Breathe, stay calm, and take it one table at a time"
+    ]
+  },
+  {
+    q: "After a tough shift, what do you do?",
+    opts: [
+      "Laugh it off with the team and start getting pumped for the next one",
+      "Debrief mentally (or on paper) on what went wrong and how to fix it",
+      "Share your analysis with management or a trusted coworker",
+      "Make sure your teammates are okay before you head out",
+      "Go home and reflect on how you knew it was going to be rough",
+      "Let it go and decompress — tomorrow is a new day"
+    ]
+  }
+];
+
+const characters = {
+  A: {
+    name: "Tigger",
+    emoji: "🐯",
+    tagline: "The Energetic Optimist",
+    desc: "You bring the bounce. Your energy is contagious and your enthusiasm sets the tone for the entire team. When the floor gets chaotic, you don't shrink — you rise.",
+    pros: "Incredibly motivating, thrives under pressure, creates a vibrant guest experience, and elevates team morale effortlessly.",
+    cons: "Boundless energy can sometimes lead to overlooking details or losing focus during complex, multi-step situations.",
+    role: "Lead server, FOH team lead, or any customer-facing role where energy and presence matter."
+  },
+  B: {
+    name: "Rabbit",
+    emoji: "🐰",
+    tagline: "The Meticulous Organizer",
+    desc: "You are the backbone of any great operation. Where others see chaos, you see a checklist waiting to be built. Nothing slips through your cracks — and you wouldn't have it any other way.",
+    pros: "Detail-oriented, excellent at planning and building systems, ensures precision in execution, and holds the team to a high standard.",
+    cons: "A strong need for control can create friction when things don't go as planned or when team members take different approaches.",
+    role: "Kitchen manager, head chef, or opening/closing manager — anywhere that demands order and precision."
+  },
+  C: {
+    name: "Owl",
+    emoji: "🦉",
+    tagline: "The Knowledgeable Advisor",
+    desc: "You've seen things. You know things. People come to you when they need real answers, and you rarely disappoint. Your value is deep — sometimes deeper than your title suggests.",
+    pros: "Wealth of experience and insight, excellent at problem-solving, provides strategic perspective others can't, natural mentor.",
+    cons: "Can be overly analytical or struggle to connect emotionally with team members who need support, not strategy.",
+    role: "Senior manager, training coordinator, or operations consultant — anywhere wisdom shapes the culture."
+  },
+  D: {
+    name: "Piglet",
+    emoji: "🐷",
+    tagline: "The Supportive Team Player",
+    desc: "You make the team feel like a team. You notice when someone is struggling. You step up without being asked. The whole operation runs better because of the quiet, steady care you bring.",
+    pros: "Deeply empathetic, collaborative, well-liked by peers, creates genuine psychological safety on the team.",
+    cons: "May lack confidence to take initiative or make hard calls independently, and can rely too heavily on stronger personalities.",
+    role: "Expo, assistant manager, or team support — the glue that holds the operation together."
+  },
+  E: {
+    name: "Eeyore",
+    emoji: "🫏",
+    tagline: "The Realistic Pessimist",
+    desc: "You keep it real. While others are riding the hype, you're already thinking three steps ahead about what could go wrong — and more often than not, you're right. That perspective has real value.",
+    pros: "Resilient, deeply reliable, loyal, and surprisingly good at identifying risk before it becomes a crisis.",
+    cons: "A pessimistic lens can dampen team morale and make it harder to rally enthusiasm for new initiatives.",
+    role: "Inventory, receiving, or back-office admin — roles where consistency and accountability are more valuable than charisma."
+  },
+  F: {
+    name: "Winnie the Pooh",
+    emoji: "🐻",
+    tagline: "The Easygoing Optimist",
+    desc: "You bring a warmth and calm to the team that others can't fake. You roll with the punches, find the good in most situations, and never create unnecessary drama. People like working with you.",
+    pros: "Adaptable, friendly, maintains composure under pressure, great culture fit, and can fill almost any role on the team.",
+    cons: "May lack urgency or drive on slower days, and can be too relaxed about deadlines or high-stakes details.",
+    role: "All-rounder — floor support, hosting, general management, or anywhere flexibility and warmth are assets."
+  }
+};
+
+const letters = ['A','B','C','D','E','F'];
+const answers = new Array(20).fill(null);
+
+function buildQuiz() {
+  const container = document.getElementById('quizContainer');
+  questions.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `q${qi}`;
+    card.style.animationDelay = `${qi * 0.04}s`;
+
+    let optsHTML = q.opts.map((opt, oi) => `
+      <label class="option-label">
+        <input type="radio" name="q${qi}" value="${letters[oi]}" onchange="recordAnswer(${qi},'${letters[oi]}',this)">
+        <span class="option-dot"></span>
+        <span class="option-letter">${letters[oi]})</span>
+        <span class="option-text">${opt}</span>
+      </label>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="question-number">Question ${qi + 1} of 20</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">${optsHTML}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function recordAnswer(qi, letter, input) {
+  answers[qi] = letter;
+  document.getElementById(`q${qi}`).classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  const pct = (answered / 20) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${answered} of 20 answered`;
+  document.getElementById('submitBtn').disabled = answered < 20;
+  if (answered === 20) {
+    document.getElementById('submitBtn').textContent = '✨ Discover My Character';
+  }
+}
+
+function submitQuiz() {
+  const name = document.getElementById('empName').value.trim() || 'Team Member';
+
+  const counts = {A:0,B:0,C:0,D:0,E:0,F:0};
+  answers.forEach(a => { if(a) counts[a]++; });
+
+  const sorted = Object.entries(counts).sort((x,y) => y[1]-x[1]);
+  const topLetter = sorted[0][0];
+  const char = characters[topLetter];
+
+  // Build results
+  const resultsEl = document.getElementById('results');
+  let barsHTML = sorted.map(([letter, count]) => {
+    const c = characters[letter];
+    const pct = (count / 20) * 100;
+    return `
+      <div class="bar-row">
+        <div class="bar-char">${c.emoji} ${c.name}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-count">${count}</div>
+      </div>`;
+  }).join('');
+
+  resultsEl.innerHTML = `
+    <div class="result-card">
+      <div class="result-header">
+        <span class="result-emoji">${char.emoji}</span>
+        <h2>${name}, you are <span class="result-name">${char.name}</span></h2>
+        <p>${char.tagline}</p>
+      </div>
+      <div class="result-body">
+        <div class="result-desc">"${char.desc}"</div>
+        <div class="result-grid">
+          <div class="result-grid-item">
+            <h4>✅ Strengths</h4>
+            <p>${char.pros}</p>
+          </div>
+          <div class="result-grid-item">
+            <h4>⚠️ Watch Out For</h4>
+            <p>${char.cons}</p>
+          </div>
+        </div>
+        <div class="result-role">
+          <h4>🍽️ Best Restaurant Fit</h4>
+          <p>${char.role}</p>
+        </div>
+        <div class="breakdown">
+          <h4>Your full personality breakdown</h4>
+          ${barsHTML}
+        </div>
+        <button class="retry-btn" onclick="location.reload()">Retake the Quiz</button>
+      </div>
+    </div>
+  `;
+
+  resultsEl.style.display = 'block';
+  resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  document.getElementById('submitBtn').style.display = 'none';
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
